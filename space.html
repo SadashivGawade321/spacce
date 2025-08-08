@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Space Themed Website</title>
+  <link rel="stylesheet" href="styles1.css">
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/bundled/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🪐 SpaceFlow</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#satellite"> Satellite</a>
+      <a href="#ISS">ISS</a>
+      <a href="#isro">🇮🇳 ISRO</a>
+      <a href="#nasa"> NASA</a>
+      <a href="#missions"> Missions</a>
+      
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Dummy Sections for Smooth Scroll -->
+  <section id="satellite">
+  <h2>🛰️ Featured Satellites</h2>
+  <div class="satellite-container">
+
+    <div class="model-viewer">
+      <div id="gifDisplay" class="gif-box">
+        <img
+          id="satelliteGif"
+          src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUydHh4dDlyb3BncjVianI0M2NtaHpyanNoNHJiY3g4eGZidm9zZXlyOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/8Am0UlfiwZcgEDOy4h/giphy-downsized.gif"
+          alt="Satellite Animation"
+        />
+      </div>
+      <p id="satelliteInfo">Click on a satellite to learn more.</p>
+    </div>
+
+    <div class="satellite-cards">
+      <div class="sat-card" onclick="updateSatellite('Aryabhata')">
+        <h3>Aryabhata</h3>
+        <p>ISRO - 1975</p>
+        <button onclick="openInfo(event, 'Aryabhata')">Info</button>
+      </div>
+      <div class="sat-card" onclick="updateSatellite('INSAT-3D')">
+        <h3>INSAT-3D</h3>
+        <p>ISRO - 2013</p>
+        <button onclick="openInfo(event, 'INSAT-3D')">Info</button>
+      </div>
+      <div class="sat-card" onclick="updateSatellite('Cartosat-2')">
+        <h3>Cartosat-2</h3>
+        <p>ISRO - 2007</p>
+        <button onclick="openInfo(event, 'Cartosat-2')">Info</button>
+      </div>
+      <div class="sat-card" onclick="updateSatellite('Hubble')">
+        <h3>Hubble Telescope</h3>
+        <p>NASA - 1990</p>
+        <button onclick="openInfo(event, 'Hubble')">Info</button>
+      </div>
+    </div>
+  </div>
+  <a href="https://www.ucs.org/resources/satellite-database" target="_blank" class="external-btn">
+  Browse Full Satellite Database
+</a>
+
+
+  <script>
+    const satelliteData = {
+      'Aryabhata': {
+        gif: "https://media1.giphy.com/media/8Am0UlfiwZcgEDOy4h/giphy-downsized.gif",
+        wiki: "https://en.wikipedia.org/wiki/Aryabhata_(satellite)",
+        info: "Aryabhata was India's first satellite launched in 1975."
+      },
+      'INSAT-3D': {
+        gif: "https://media1.giphy.com/media/SI2P2vC0FowRO/giphy.gif",
+        wiki: "https://en.wikipedia.org/wiki/INSAT-3D",
+        info: "INSAT-3D is a weather satellite launched in 2013 by ISRO."
+      },
+      'Cartosat-2': {
+        gif: "https://media1.giphy.com/media/3o7TKP9zScnCEiM1sA/giphy.gif",
+        wiki: "https://en.wikipedia.org/wiki/Cartosat-2",
+        info: "Cartosat-2 is a high-resolution Earth observation satellite."
+      },
+      'Hubble': {
+        gif: "https://media1.giphy.com/media/l0ExncehJzexFpRHq/giphy.gif",
+        wiki: "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+        info: "Hubble is a space telescope launched by NASA in 1990."
+      }
+    };
+
+    function updateSatellite(name) {
+      const gif = document.getElementById("satelliteGif");
+      const info = document.getElementById("satelliteInfo");
+
+      if (satelliteData[name]) {
+        gif.src = satelliteData[name].gif;
+        info.textContent = satelliteData[name].info;
+      } else {
+        gif.src = "";
+        info.textContent = "Satellite info not available.";
+      }
+    }
+
+    function openInfo(e, name) {
+      e.stopPropagation();
+      window.open(satelliteData[name].wiki, "_blank");
+    }
+  </script>
+ <section id="ISS" class="iss-section">
+  <div class="iss-content">
+    <h1>Spot the Station</h1>
+    <p>
+      The Spot the Station app is an official NASA app that helps users track and receive notifications for International Space Station viewings as it passes over their respective location. It also provides real-time tracking, flyover schedules, and alerts.
+    </p>
+
+    <div class="iss-stats">
+      <div class="stat">
+        <h3 id="orbitsPerDay">--</h3>
+        <span>orbits each day</span>
+      </div>
+      <div class="stat">
+        <h3 id="inclination">--</h3>
+        <span>orbit inclination</span>
+      </div>
+      <div id="iss-coordinates" style="margin-top: 20px; font-size: 16px; color: #fff6f6;"></div>
+
+    </div>
+  </div>
+</section>
+<script>
+  async function fetchISSData() {
+    try {
+      // Fetch live coordinates
+      const response = await fetch('http://api.open-notify.org/iss-now.json');
+      const data = await response.json();
+
+      const latitude = data.iss_position.latitude;
+      const longitude = data.iss_position.longitude;
+
+      // Static info (can be replaced by N2YO or others)
+      const orbitsPerDay = 16;
+      const inclination = "51.6°";
+
+      document.getElementById("orbitsPerDay").textContent = orbitsPerDay;
+      document.getElementById("inclination").textContent = inclination;
+
+      // Optional: Display coordinates
+      document.getElementById("iss-coordinates").innerHTML = `
+        <span>Latitude: ${latitude}</span><br>
+        <span>Longitude: ${longitude}</span>
+      `;
+    } catch (error) {
+      console.error("Error fetching ISS data:", error);
+    }
+  }
+
+  // Update every 5 seconds
+  fetchISSData();
+  setInterval(fetchISSData, 5000);
+</script>
+<!-- Include particles.js library -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<!-- ISS Section with Particle Background -->
+<section id="iss-section" style="position: relative; overflow: hidden; padding: 80px 20px; background: #000; color: #fff;">
+  <!-- Particles Background Container -->
+  <div id="iss-particles" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;"></div>
+
+  <!-- ISS Content -->
+  <div class="iss-wrapper" style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: 1200px; margin: auto; text-align: center;">
+    
+    <h1 style="font-size: 3em; margin-bottom: 20px;">🌌 International Space Station (ISS)</h1>
+    
+    <p style="font-size: 1.2em; max-width: 800px; margin-bottom: 20px;">
+      The International Space Station (ISS) is a habitable artificial satellite in low Earth orbit. It serves as a space environment research laboratory for scientific experiments in astronomy, biology, and physics.
+    </p>
+
+    <p style="font-size: 1.2em; max-width: 800px; margin-bottom: 30px;">
+      The ISS orbits Earth every 90 minutes at 28,000 km/h and has been continuously inhabited since November 2000. It’s a joint project of NASA, Roscosmos, ESA, JAXA, and CSA.
+    </p>
+
+    <a href="https://en.wikipedia.org/wiki/International_Space_Station" target="_blank"
+       style="padding: 12px 25px; background: #00bfff; color: #fff; font-weight: bold; border-radius: 8px; text-decoration: none; transition: 0.3s;">
+      More Info
+    </a>
+
+    <div style="margin-top: 40px;">
+      <img src="https://images-assets.nasa.gov/image/jsc2021e064215_alt/jsc2021e064215_alt~large.jpg"
+           alt="ISS in Space"
+           style="max-width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.6);">
+    </div>
+  </div>
+</section>
+
+<!-- Custom Particles Config for ISS section -->
+<script>
+  particlesJS("iss-particles", {
+    "particles": {
+      "number": {
+        "value": 50,
+        "density": { "enable": true, "value_area": 800 }
+      },
+      "color": { "value": "#ffffff" },
+      "shape": {
+        "type": "circle",
+        "stroke": { "width": 0, "color": "#000000" }
+      },
+      "opacity": {
+        "value": 0.6,
+        "random": true
+      },
+      "size": {
+        "value": 8,
+        "random": true
+      },
+      "line_linked": {
+        "enable": false
+      },
+      "move": {
+        "enable": true,
+        "speed": 1,
+        "direction": "none",
+        "random": true,
+        "out_mode": "out"
+      }
+    },
+    "interactivity": {
+      "detect_on": "canvas",
+      "events": {
+        "onhover": { "enable": true, "mode": "repulse" },
+        "onclick": { "enable": true, "mode": "push" },
+        "resize": true
+      },
+      "modes": {
+        "repulse": { "distance": 100 },
+        "push": { "particles_nb": 4 }
+      }
+    },
+    "retina_detect": true
+  });
+</script>
+
+  <section id="isro" class="section">
+  <div class="isro-container">
+    <div class="isro-text">
+      <h2>🇮🇳 Indian Space Research Organisation (ISRO)</h2>
+      <p>
+        ISRO is the space agency of the Government of India, founded in 1969. Known for cost-effective missions,
+        ISRO has launched satellites, explored the Moon (Chandrayaan), and Mars (Mangalyaan), and is developing
+        Gaganyaan — its first manned mission.
+      </p>
+      <button class="more-btn" onclick="showISROPopup()">More Info 🚀</button>
+    </div>
+    <div class="isro-img">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Indian_Space_Research_Organisation_Logo.svg/800px-Indian_Space_Research_Organisation_Logo.svg.png" alt="ISRO Logo" />
+    </div>
+  </div>
+
+  <!-- Popup Page -->
+  <div class="popup" id="isroPopup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="hideISROPopup()">❌</span>
+      <h3>History of ISRO</h3>
+      
+      <p>
+        🔗 <a href="https://en.wikipedia.org/wiki/Indian_Space_Research_Organisation" target="_blank">Read more on Wikipedia</a>
+      </p>
+    </div>
+  </div>
+  <script>
+    function showISROPopup() {
+  document.getElementById('isroPopup').style.display = 'flex';
+}
+
+function hideISROPopup() {
+  document.getElementById('isroPopup').style.display = 'none';
+}
+
+  </script>
+</section>
+
+  <section id="nasa" class="section">
+  
+  <div class="nasa-container">
+    <div class="nasa-image" data-aos="fade-right">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA Logo">
+    </div>
+    <div class="nasa-content" data-aos="fade-left">
+      <h2>🚀 National Aeronautics and Space Administration (NASA)</h2>
+      <p>NASA is the United States' civil space program and the global leader in space exploration. Established in 1958, it has been responsible for remarkable milestones like the Apollo Moon landings, Mars rovers, Hubble Space Telescope, and the Artemis missions aiming to return humans to the Moon.</p>
+     <a href="https://en.wikipedia.org/wiki/NASA" target="_blank" class="learn-more-btn">Learn More on Wikipedia</a>
+    </div>
+  </div>
+  <script>
+  function toggleNASAInfo() {
+    const info = document.getElementById("nasaMoreInfo");
+    info.style.display = info.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+</section>
+
+  
+  <script>
+    // Toggle Menu
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    // Lenis Smooth Scroll
+    const lenis = new Lenis();
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  </script>
+ <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .missions-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .missions-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      max-width: 100%;
+      margin: auto;
+    }
+
+    .missions-carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+      scroll-behavior: smooth;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .missions-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mission-card {
+      flex: 0 0 300px;
+      margin: 0 15px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    .mission-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .mission-info {
+      padding: 15px;
+    }
+
+    .mission-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    marquee {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .info-button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #00e6e6;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 10px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+      color: #fff;
+    }
+
+    .arrow-left {
+      left: 10px;
+    }
+
+    .arrow-right {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="missions" class="missions-section">
+    <h2>🎯 Space Missions</h2>
+    <div class="carousel-wrapper">
+      <div class="arrow arrow-left" onclick="scrollLeft()">&#8592;</div>
+      <div class="missions-carousel" id="carousel">
+        
+        <!-- Mission Cards -->
+        <div class="mission-card">
+          <img src="data:image/jpeg;base64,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" alt="Chandrayaan-2">
+          <div class="mission-info">
+            <h3>Chandrayaan-2</h3>
+            <marquee scrollamount="4">India's second lunar mission by ISRO.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Chandrayaan-2" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkSIuhVqsXjkIuU-bFlMwD0LgF_Ice39466A&s" alt="Artemis I">
+          <div class="mission-info">
+            <h3>Artemis I</h3>
+            <marquee scrollamount="4">NASA's uncrewed mission around the Moon.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Artemis_1" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://cdn.mos.cms.futurecdn.net/htwyfKg9cmdmBya2yVTfH8-1200-80.jpg" alt="JWST">
+          <div class="mission-info">
+            <h3>James Webb</h3>
+            <marquee scrollamount="4">NASA's next-gen space telescope.</marquee>
+            <a href="https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://currentaffairs.khanglobalstudies.com/wp-content/uploads/2024/04/chandrayaan-3.webp" alt="Chandrayaan-3">
+          <div class="mission-info">
+            <h3>Chandrayaan-3</h3>
+            <marquee scrollamount="4">ISRO's successful lunar landing in 2023.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Chandrayaan-3" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrNuzIEpYDmaOQN3Ffi6oSulrn4gvgbOG5EQ&s" alt="Voyager 1">
+          <div class="mission-info">
+            <h3>Voyager 1</h3>
+            <marquee scrollamount="4">NASA's farthest spacecraft in interstellar space.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Voyager_1" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <!-- 7 More Cards for 12 total -->
+        <div class="mission-card">
+          <img src="https://bsmedia.business-standard.com/_media/bs/img/about-page/1565325142.jpeg" alt="Mangalyaan">
+          <div class="mission-info">
+            <h3>Mangalyaan</h3>
+            <marquee scrollamount="4">India’s first mission to Mars.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Mars_Orbiter_Mission" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/HST-SM4.jpeg/1200px-HST-SM4.jpeg" alt="Hubble">
+          <div class="mission-info">
+            <h3>Hubble Telescope</h3>
+            <marquee scrollamount="4">NASA's long-standing space telescope.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Hubble_Space_Telescope" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/PSLV-C51%2C_Amaz%C3%B4nia-1_launch_001.jpg" alt="PSLV-C51">
+          <div class="mission-info">
+            <h3>PSLV-C51</h3>
+            <marquee scrollamount="4">ISRO’s PSLV rocket launched Amazonia-1.</marquee>
+            <a href="https://en.wikipedia.org/wiki/PSLV-C51" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://issnationallab.org/wp-content/uploads/2024/05/iss-seen-from-shuttle-discovery-2009.jpg" alt="ISS">
+          <div class="mission-info">
+            <h3>ISS</h3>
+            <marquee scrollamount="4">International Space Station with global partners.</marquee>
+            <a href="https://en.wikipedia.org/wiki/International_Space_Station" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://cdn.sanity.io/images/7p2whiua/production/eabd6f2fcaca421daca146f340493f9c1661f7e9-2048x1536.jpg" alt="Perseverance">
+          <div class="mission-info">
+            <h3>Perseverance</h3>
+            <marquee scrollamount="4">Mars rover exploring Martian soil and rocks.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Perseverance_(rover)" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://static.scientificamerican.com/sciam/cache/file/6FF12E38-CF83-4240-9862734D990010B9_source.jpg" alt="Tianwen-1">
+          <div class="mission-info">
+            <h3>Tianwen-1</h3>
+            <marquee scrollamount="4">China’s first mission to Mars.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Tianwen-1" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSaoOcekjYfC_lKdq9ux3_7lD1KVL6nuz2qg&s" alt="Juno Mission">
+          <div class="mission-info">
+            <h3>Juno</h3>
+            <marquee scrollamount="4">NASA’s mission to study Jupiter.</marquee>
+            <a href="https://en.wikipedia.org/wiki/Juno_(spacecraft)" target="_blank" class="info-button">More Info</a>
+          </div>
+        </div>
+
+      </div>
+      <div class="arrow arrow-right" onclick="scrollRight()">&#8594;</div>
+    </div>
+  </section>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    let autoScroll;
+
+    function scrollRight() {
+      carousel.scrollBy({ left: 320, behavior: 'smooth' });
+      resetAutoScroll();
+    }
+
+    function scrollLeft() {
+      carousel.scrollBy({ left: -320, behavior: 'smooth' });
+      resetAutoScroll();
+    }
+
+    function autoScrollCards() {
+      autoScroll = setInterval(() => {
+        carousel.scrollBy({ left: 320, behavior: 'smooth' });
+      }, 5000);
+    }
+
+    function resetAutoScroll() {
+      clearInterval(autoScroll);
+      autoScrollCards();
+    }
+
+    autoScrollCards();
+  </script>
+  <!-- Feedback Section -->
+<!-- Feedback Section -->
+<section id="feedback" class="feedback-section">
+  <div id="particles-js-feedback"></div>
+
+  <div class="feedback-content">
+    <h2>📝 Share Your Feedback</h2>
+
+    <form id="feedback-form" action="https://formspree.io/f/movlprlj" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="_replyto" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Feedback..." required></textarea>
+      <button type="submit">Send Feedback</button>
+    </form>
+
+    <div id="success-popup" class="popup">✅ Thank you for your feedback!</div>
+  </div>
+</section>
+
+<!-- Styles -->
+<style>
+  .feedback-section {
+    position: relative;
+    padding: 100px 20px;
+    background: #0b0c2a;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #particles-js-feedback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .feedback-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: auto;
+  }
+
+  #feedback-form input,
+  #feedback-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #1c1f3a;
+    color: #fff;
+  }
+
+  #feedback-form button {
+    padding: 12px 30px;
+    background: #00ffcc;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  #feedback-form button:hover {
+    background: #00cca8;
+  }
+
+  .popup {
+    margin-top: 20px;
+    background: #0f0f0f;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: none;
+    animation: fadeInOut 3s ease-in-out;
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(10px); }
+    20% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+</style>
+
+<!-- JavaScript -->
+<script>
+  const form = document.getElementById("feedback-form");
+  const popup = document.getElementById("success-popup");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const data = new FormData(form);
+
+    fetch(form.action, {
+      method: "POST",
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(() => {
+      popup.style.display = "block";
+      form.reset();
+      setTimeout(() => {
+        popup.style.display = "none";
+      }, 3000);
+    }).catch(() => {
+      alert("Something went wrong. Please try again.");
+    });
+  });
+</script>
+
+<!-- Particles.js Script -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  particlesJS("particles-js-feedback", {
+    particles: {
+      number: { value: 80 },
+      color: { value: "#ffffff" },
+      shape: {
+        type: "circle",
+      },
+      opacity: {
+        value: 0.5,
+        random: false
+      },
+      size: {
+        value: 3,
+        random: true
+      },
+      line_linked: {
+        enable: true,
+        distance: 150,
+        color: "#ffffff",
+        opacity: 0.4,
+        width: 1
+      },
+      move: {
+        enable: true,
+        speed: 1,
+        direction: "none",
+        random: false,
+        straight: false,
+        out_mode: "bounce"
+      }
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: { enable: true, mode: "repulse" },
+        onclick: { enable: true, mode: "push" },
+      },
+      modes: {
+        repulse: { distance: 100 },
+        push: { particles_nb: 4 },
+      }
+    },
+    retina_detect: true
+  });
+</script>
+
+
+
+
+
+<div id="particles-footer">
+  <footer class="space-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <h2>SpaceFlow</h2>
+        <p>Exploring the infinite universe, one mission at a time.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#iss">ISS</a></li>
+          <li><a href="#isro">ISRO</a></li>
+          <li><a href="#nasa">NASA</a></li>
+          <li><a href="#missions">Missions</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p>Email: explore@spaceverse.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <div class="social-icons">
+          <a href="#"><i class='bx bxl-facebook'></i></a>
+          <a href="#"><i class='bx bxl-twitter'></i></a>
+          <a href="#"><i class='bx bxl-instagram'></i></a>
+          <a href="#"><i class='bx bxl-youtube'></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 SpaceVerse. All Rights Reserved.</p>
+    </div>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  particlesJS("particles-footer", {
+    "particles": {
+      "number": { "value": 100 },
+      "color": { "value": "#ffffff" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.5 },
+      "size": { "value": 2 },
+      "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.3, "width": 1 },
+      "move": { "enable": true, "speed": 0.6 }
+    },
+    "interactivity": {
+      "events": { "onhover": { "enable": true, "mode": "grab" } },
+      "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.6 } } }
+    },
+    "retina_detect": true
+  });
+</script>
+
+</body>
+</html>
